@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utkarsh Tripathi Resume</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #10203a;
+        --muted: #53667f;
+        --line: #d8e2ef;
+        --accent: #006ff5;
+        --paper: #f8fbff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #edf3fb 0%, #f8fbff 100%);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.6;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 48px 24px 64px;
+      }
+
+      .sheet {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: 0 24px 60px rgba(16, 32, 58, 0.12);
+        overflow: hidden;
+      }
+
+      .hero {
+        padding: 40px;
+        background: linear-gradient(135deg, #10203a 0%, #0b5fd3 55%, #59d2ff 100%);
+        color: #ffffff;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: 40px;
+      }
+
+      .hero p {
+        margin: 12px 0 0;
+        max-width: 680px;
+      }
+
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+
+      .content {
+        padding: 36px 40px 40px;
+      }
+
+      section + section {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      p,
+      li {
+        color: var(--muted);
+      }
+
+      ul {
+        margin: 12px 0 0;
+        padding-left: 20px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #f4f8fd;
+        color: var(--ink);
+        font-size: 14px;
+      }
+
+      .project {
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fbfdff;
+      }
+
+      .meta {
+        font-size: 14px;
+        color: var(--accent);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      @media (max-width: 720px) {
+        .hero,
+        .content {
+          padding: 28px 22px;
+        }
+
+        .hero h1 {
+          font-size: 32px;
+        }
+
+        .grid.two {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="sheet">
+        <div class="hero">
+          <h1>Utkarsh Tripathi</h1>
+          <div class="meta">Full Stack Developer | Java Developer | Frontend Developer</div>
+          <p>
+            B.Tech student from AKTU focused on web development, Java, responsive interfaces,
+            and real-world project building. Interested in internships, placements, and meaningful
+            software development opportunities.
+          </p>
+          <div class="contact">
+            <span>Mathura, Uttar Pradesh, India</span>
+            <span>utkarshtripathi3105@gmail.com</span>
+            <span>+91 7379680578</span>
+            <span><a href="https://github.com/utkarshtri05">GitHub</a></span>
+            <span><a href="https://www.linkedin.com/in/utkarshtripathi3105">LinkedIn</a></span>
+          </div>
+        </div>
+
+        <div class="content">
+          <section>
+            <h2>Profile</h2>
+            <p>
+              I enjoy building polished digital experiences that combine clean design, practical
+              functionality, and solid programming fundamentals. My work blends React-based frontend
+              development with Java, OOPs, problem solving, API integration, and responsive design.
+            </p>
+          </section>
+
+          <section>
+            <h2>Skills</h2>
+            <div class="pill-list">
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">React</span>
+              <span class="pill">Java</span>
+              <span class="pill">OOPs</span>
+              <span class="pill">Git &amp; GitHub</span>
+              <span class="pill">Responsive Design</span>
+              <span class="pill">API Integration</span>
+              <span class="pill">Chrome Extensions</span>
+              <span class="pill">Problem Solving</span>
+              <span class="pill">UI/UX Basics</span>
+            </div>
+          </section>
+
+          <section>
+            <h2>Projects</h2>
+            <div class="grid two">
+              <article class="project">
+                <h3>Weather App</h3>
+                <p>
+                  A responsive weather application that provides real-time weather updates using API
+                  integration with a clean UI and fast performance.
+                </p>
+                <p>
+                  <a href="https://github.com/utkarshtri05/WEATHER-APP">GitHub</a> |
+                  <a href="https://weather-app-fytp.onrender.com/"> Live Demo</a>
+                </p>
+              </article>
+
+              <article class="project">
+                <h3>Find Your Way</h3>
+                <p>
+                  A smart navigation and utility-based web application designed for user-friendly
+                  route exploration and a modern interface experience.
+                </p>
+                <p>
+                  <a href="https://github.com/utkarshtri05/find-your-way">GitHub</a> |
+                  <a href="https://find-your-way-eight.vercel.app/login"> Live Demo</a>
+                </p>
+              </article>
+
+              <article class="project">
+                <h3>IPL FastTrack Chrome Extension</h3>
+                <p>
+                  A Chrome extension that provides fast IPL updates, quick access features, and a
+                  lightweight user experience for cricket fans.
+                </p>
+                <p>
+                  <a href="https://github.com/utkarshtri05/IPL-FastTrack--Chrome-Extension-">GitHub</a>
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section>
+            <h2>Education</h2>
+            <p><strong>B.Tech Student - AKTU University</strong></p>
+            <p>
+              Focused on web development, Java, software engineering fundamentals, and project-led
+              practical learning.
+            </p>
+          </section>
+
+          <section>
+            <h2>Achievements</h2>
+            <ul>
+              <li>Built multiple real-world web projects.</li>
+              <li>Active GitHub contributor.</li>
+              <li>Participated in hackathons and coding activities.</li>
+              <li>Completed software engineering simulation programs.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

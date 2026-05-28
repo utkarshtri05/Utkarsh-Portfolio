@@ -1,87 +1,171 @@
-import React from 'react';
-import { ChevronDown, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  ArrowDownRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+} from 'lucide-react';
+import { heroStats, portfolio } from '../data/portfolio.js';
+import { useTypewriter } from '../hooks/useTypewriter.js';
 
 const Hero = () => {
-  const scrollToAbout = () => {
-    const element = document.querySelector('#about');
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const typedRole = useTypewriter(portfolio.heroRoles);
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      </div>
+    <section id="home" className="section-shell flex min-h-screen items-center pt-28 md:pt-32">
+      <div className="container-shell">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+          >
+            <span className="eyebrow">Open for internships and placements</span>
+            <h1 className="display-font mt-7 max-w-4xl text-4xl font-bold leading-tight sm:text-5xl lg:text-7xl">
+              Utkarsh Tripathi builds polished digital experiences with code and clarity.
+            </h1>
 
-      <div className="container mx-auto px-6 text-center relative z-10">
-        <div className="max-w-4xl mx-auto">
-          {/* Profile Image */}
-          <div className="w-48 h-48 mx-auto mb-8 mt-10 relative">
-            <img 
-              src="/photo.jpg"
-              alt="Puneet Singh"
-              className="w-full h-full rounded-full object-cover shadow-2xl ring-4 ring-blue-500/50"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-ping opacity-20"></div>
-          </div>
+            <p className="mt-6 text-xl font-semibold text-[var(--text-muted)] md:text-3xl">
+              <span className="text-[var(--text)]">I am a </span>
+              <span className="text-gradient">{typedRole}</span>
+              <span className="typing-caret" />
+            </p>
 
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white">
-            Puneet <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Singh</span>
-          </h1>
-          
-          <h2 className="text-2xl md:text-3xl text-gray-300 mb-6">
-            Full Stack Developer | DSA Enthusiast
-          </h2>
-          
-          <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
-           Passionate about problem-solving and web development, with a strong foundation in Data Structures & Algorithms and modern technologies.
-           Focused on building efficient, scalable, and user-friendly applications.
-          </p>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--text-muted)] md:text-lg">
+              {portfolio.heroSummary}
+            </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a 
-              href="Puneet_Resume.pdf" 
-              download="Puneet_Resume.pdf"
-              className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 hover:scale-105 flex items-center gap-2 justify-center"
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={portfolio.resume} download className="btn-primary">
+                <Download size={18} />
+                Download Resume
+              </a>
+              <a href="#projects" className="btn-secondary">
+                View Projects
+              </a>
+              <a href="#contact" className="btn-ghost">
+                Let&apos;s Connect
+              </a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3 text-sm text-[var(--text-muted)]">
+              <span className="badge-chip">
+                <MapPin size={14} />
+                {portfolio.location}
+              </span>
+              <span className="badge-chip">{portfolio.availability}</span>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={portfolio.github}
+                target="_blank"
+                rel="noreferrer"
+                className="social-button"
+                aria-label="Visit GitHub profile"
+              >
+                <Github size={18} />
+                GitHub
+              </a>
+              <a
+                href={portfolio.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="social-button"
+                aria-label="Visit LinkedIn profile"
+              >
+                <Linkedin size={18} />
+                LinkedIn
+              </a>
+              <a href={`mailto:${portfolio.email}`} className="social-button" aria-label="Send email">
+                <Mail size={18} />
+                Email
+              </a>
+              <a href={`tel:${portfolio.phone.replace(/\s+/g, '')}`} className="social-button">
+                <Phone size={18} />
+                Call
+              </a>
+            </div>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              {heroStats.map((stat, index) => (
+                <motion.div
+                  key={stat.label}
+                  className="glass-panel p-5"
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.18 + index * 0.08, ease: 'easeOut' }}
+                >
+                  <p className="display-font text-3xl font-bold text-[var(--text)]">{stat.value}</p>
+                  <p className="mt-2 text-sm text-[var(--text-muted)]">{stat.label}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="relative"
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.12, ease: 'easeOut' }}
+          >
+            <div className="glass-panel-strong relative overflow-hidden p-8 md:p-10">
+              <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-r from-cyan-400/20 via-transparent to-orange-400/20" />
+              <div className="relative flex flex-col gap-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">
+                      Personal brand
+                    </p>
+                    <h2 className="mt-3 text-2xl font-semibold md:text-3xl">{portfolio.role}</h2>
+                  </div>
+                  <div className="inline-flex rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
+                    Premium profile
+                  </div>
+                </div>
+
+                <div className="relative mx-auto flex h-52 w-52 items-center justify-center rounded-[2rem] border border-white/[0.12] bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.22),transparent_60%),linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04))] shadow-[0_22px_45px_rgba(0,0,0,0.22)]">
+                  <div className="absolute inset-4 rounded-[1.6rem] border border-white/[0.12]" />
+                  <div className="hero-orbit absolute inset-0 rounded-[2rem]" />
+                  <div className="display-font text-6xl font-bold text-gradient">{portfolio.initials}</div>
+                </div>
+
+                <div className="grid gap-4">
+                  {[
+                    'React interfaces with smooth motion and modern layout systems',
+                    'Java and OOP fundamentals for structured, maintainable logic',
+                    'Project work designed to impress recruiters and hiring teams',
+                  ].map((item) => (
+                    <div key={item} className="glass-subtle flex items-start gap-3 rounded-2xl p-4">
+                      <span className="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-cyan-400/[0.15] text-[var(--accent)]">
+                        <ArrowDownRight size={16} />
+                      </span>
+                      <p className="text-sm leading-7 text-[var(--text-muted)] md:text-base">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <motion.div
+              className="floating-badge left-0 top-10"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <Download size={20} />
-              Download CV
-            </a>
-            <button 
-              onClick={scrollToAbout}
-              className="px-8 py-3 border-2 border-blue-400 text-blue-400 rounded-full font-semibold transition-all duration-300 hover:bg-blue-400 hover:text-white hover:scale-105"
+              Java + OOP
+            </motion.div>
+            <motion.div
+              className="floating-badge bottom-16 right-2"
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 6.2, repeat: Infinity, ease: 'easeInOut' }}
             >
-              Learn More
-            </button>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex gap-6 justify-center mb-12">
-            <a href="https://github.com/Puneetsingh16" target="_blank" rel="noopener noreferrer" 
-               className="p-3 bg-gray-800 rounded-full text-gray-300 hover:text-white hover:bg-gray-700 transition-all duration-300 hover:scale-110">
-              <Github size={24} />
-            </a>
-            <a href="https://www.linkedin.com/in/puneetsingh5/" target="_blank" rel="noopener noreferrer"
-               className="p-3 bg-gray-800 rounded-full text-gray-300 hover:text-white hover:bg-gray-700 transition-all duration-300 hover:scale-110">
-              <Linkedin size={24} />
-            </a>
-            <a href="mailto:puneet7002singh@gmail.com"
-               className="p-3 bg-gray-800 rounded-full text-gray-300 hover:text-white hover:bg-gray-700 transition-all duration-300 hover:scale-110">
-              <Mail size={24} />
-            </a>
-          </div>
+              Responsive UI
+            </motion.div>
+          </motion.div>
         </div>
-
-        {/* Scroll Indicator */}
-        <button 
-          onClick={scrollToAbout}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-white transition-colors animate-bounce"
-        >
-          <ChevronDown size={32} />
-        </button>
       </div>
     </section>
   );
